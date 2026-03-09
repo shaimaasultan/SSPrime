@@ -35,6 +35,25 @@ def SS_Prime4(P):
         i = idx[X][pos]
     return idx[X]
 ```
+We can also remove one if condition from Sieve sequential scan algorithm to be 
+```python
+def Sieve_Primes(Q):
+    x = [True] * (Q + 1)
+    x[0:2] = [False, False]
+    for i in range(2, int(Q**0.5) + 1):
+        x[i*i:Q+1:i] = [False] * len(range(i*i, Q+1, i))
+    return [i for i in range(Q+1) if x[i]]
+```
+instead of 
+```python
+def Sieve_Primes(Q):
+    x = [True] * (Q + 1)
+    x[0:2] = [False, False]
+    for i in range(2, int(Q**0.5) + 1):
+        if x[i]:
+            x[i*i:Q+1:i] = [False] * len(range(i*i, Q+1, i))
+    return [i for i in range(Q+1) if x[i]]
+```
 
 ---
 
