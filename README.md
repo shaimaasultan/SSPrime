@@ -28,18 +28,11 @@ def SS_Prime4(P):
     idx = np.arange(P+1)
     X[0:2] = False
     i = 2
-    while True:
+    while i*i <= P**0.5:
         # Mark multiples of i
         X[i*i : P+1 : i] = False
-
-        # Jump to next True (next prime)
         pos = np.searchsorted(idx[X], i+1)
         i = idx[X][pos]
-
-        # Stop when i exceeds sqrt(P)
-        if i*i > P**0.5:
-            break
-
     return idx[X]
 ```
 
