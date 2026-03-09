@@ -31,8 +31,7 @@ def SS_Prime4(P):
     while i*i <= P**0.5:
         # Mark multiples of i
         X[i*i : P+1 : i] = False
-        pos = np.searchsorted(idx[X], i+1)
-        i = idx[X][pos]
+        i = idx[X][np.searchsorted(idx[X], i+1)]
     return idx[X]
 ```
 We can also remove one if condition from Sieve sequential scan algorithm to be 
